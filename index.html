@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve Hundred Springs</title>
+<meta name="description" content="What 1,200 years of cherry blossom records from Kyoto tell us about a warming spring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf8f4; --ink:#22201e; --muted:#6d6862; --rule:#e4ddd5;
+  --dot:#b9a9b6; --dot-old:#9a8aa0; --accent:#c8416b; --accent-soft:#f2c9d6;
+  --line:#3b3550; --cold:#dfe8f1; --card:rgba(251,248,244,.94);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --ink:#ece8e3; --muted:#a29c96; --rule:#34313a;
+    --dot:#6f6476; --dot-old:#857a8c; --accent:#ff7aa2; --accent-soft:#5a2a3a;
+    --line:#d8d2ea; --cold:#1f2a36; --card:rgba(23,22,26,.92);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --ink:#ece8e3; --muted:#a29c96; --rule:#34313a;
+  --dot:#6f6476; --dot-old:#857a8c; --accent:#ff7aa2; --accent-soft:#5a2a3a;
+  --line:#d8d2ea; --cold:#1f2a36; --card:rgba(23,22,26,.92);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;overflow-x:hidden}
+.sans{font-family:Inter,system-ui,sans-serif}
+header.hero{max-width:760px;margin:0 auto;padding:14vh 16px 8vh}
+.kicker{font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:.3em 0 .35em;font-weight:600}
+.dek{font-size:clamp(19px,2.4vw,23px);color:var(--muted);margin:0 0 1.6em}
+.byline{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--muted)}
+.prose{max-width:680px;margin:0 auto;padding:0 16px}
+.prose p{margin:0 0 1.1em}
+.scrolly{position:relative;display:flex;gap:40px;max-width:1240px;margin:0 auto;padding:0 16px}
+.steps{flex:0 0 36%;position:relative;z-index:2}
+.figure{flex:1 1 auto;position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.figure svg{width:100%;height:82vh;overflow:visible}
+.step{min-height:92vh;display:flex;align-items:center}
+.step .card{background:var(--card);border-left:3px solid var(--rule);padding:18px 20px;border-radius:2px;transition:border-color .3s}
+.step.is-active .card{border-left-color:var(--accent)}
+.step:first-child{padding-top:10vh}
+.step:last-child{min-height:110vh}
+.hl{color:var(--accent);font-weight:600}
+.num{font-family:Inter,system-ui,sans-serif;font-weight:600}
+.axis text{font-family:Inter,system-ui,sans-serif;font-size:12px;fill:var(--muted)}
+.axis path,.axis line{stroke:var(--rule)}
+.grid line{stroke:var(--rule);stroke-dasharray:2 3}
+.grid path{display:none}
+.lbl{font-family:Inter,system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+.lbl.muted{fill:var(--muted)}
+.lbl.accent{fill:var(--accent);font-weight:600}
+.big{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:var(--accent)}
+.legend{font-family:Inter,system-ui,sans-serif;font-size:12px;fill:var(--muted)}
+section.after{max-width:680px;margin:0 auto;padding:6vh 16px 12vh}
+h2{font-size:28px;margin:1.6em 0 .5em}
+h3{font-family:Inter,system-ui,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:2em 0 .6em}
+.methods{font-size:16px;color:var(--ink)}
+.methods li{margin-bottom:.6em}
+a{color:var(--accent)}
+.calc{font-family:Inter,system-ui,sans-serif;font-size:15px;background:var(--accent-soft);padding:12px 14px;border-radius:3px;margin:0 0 1.1em}
+@media (max-width:860px){
+  body{font-size:18px}
+  .scrolly{display:block;padding:0}
+  .figure{height:54vh;top:0;padding:0 8px;background:var(--bg);z-index:1}
+  .figure svg{height:50vh}
+  .steps{padding:0 16px;margin-top:-10vh}
+  .step{min-height:85vh;align-items:flex-start}
+  .step:first-child{padding-top:0}
+  .step .card{font-size:16.5px;padding:14px 16px}
+  .step .card{box-shadow:0 2px 14px rgba(0,0,0,.08)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">A data story from Kyoto</div>
+  <h1>Twelve Hundred Springs</h1>
+  <p class="dek">For more than a thousand years, people in Kyoto wrote down the day the cherry trees were at their best. Read together, their notes have become one of the longest climate records on Earth.</p>
+  <div class="byline">By Shotaro Takakura · Kokugakuin University, Tokyo · Undergraduate</div>
+</header>
+
+<div class="prose">
+  <p>In Japan, the cherry blossom is less a flower than a calendar. Schools start under it, companies hold their first parties of the fiscal year beneath it, and the national weather service issues a <em>sakura</em> forecast as seriously as it issues typhoon warnings. In Kyoto, the old capital, this attention is very old. Courtiers held blossom-viewing parties in the ninth century, and the date of those parties, along with poems, diaries and temple logs that mention the blossoms, survived.</p>
+  <p>Scroll down, and the chart will change as you read.</p>
+</div>
+
+<div class="scrolly">
+  <div class="figure"><svg id="chart" role="img" aria-label="Chart of the date of full cherry blossom in Kyoto by year"></svg></div>
+  <div class="steps">
+    <div class="step" data-state="one"><div class="card">
+      <p>In 2026, the cherry trees of Kyoto reached full bloom on <span class="hl">March 29</span>.</p>
+      <p>On its own, a single date means little. Was that early? Normal? To answer, we need to know what spring used to look like.</p>
+    </div></div>
+    <div class="step" data-state="all"><div class="card">
+      <p>Here is every year for which we know the date: <span class="num">838</span> springs between <span class="num">812</span> and <span class="num">2026</span>.</p>
+      <p>Each dot is one year. The higher the dot, the later the blossoms came. The older dates were pieced together by the climatologist Yasuyuki Aono from court diaries, chronicles and poetry collections, then converted from the old lunar calendar. Recent dates come from the observations of the Japan Meteorological Agency.</p>
+    </div></div>
+    <div class="step" data-state="rug"><div class="card">
+      <p>The record has holes. The tick marks at the bottom show the years we have. Before 1400, only about two springs in five left a trace, and some decades are silent.</p>
+      <p>That is the honest limit of this data. The rest of the story leans on averages, which smooth over the gaps instead of pretending they are not there.</p>
+    </div></div>
+    <div class="step" data-state="mean"><div class="card">
+      <p>The dark line is a running average over 51 years. For roughly a thousand years it barely moves. Full bloom in Kyoto arrived, on average, around <span class="hl">April 15</span>.</p>
+      <p>Individual years bounce around by weeks. A cold March could push the blossoms into May; a warm one could bring them in late March. But the center held.</p>
+    </div></div>
+    <div class="step" data-state="cold"><div class="card">
+      <p>The center did wobble. The shaded band marks the centuries from about 1550 to 1850, when much of the Northern Hemisphere cooled in what climate scientists call the Little Ice Age. The average drifted a few days later.</p>
+      <p>The latest bloom on record, <span class="hl">May 4</span>, comes from 1323.</p>
+    </div></div>
+    <div class="step" data-state="zoom"><div class="card">
+      <p>Now look at the last two centuries more closely.</p>
+      <p>Around 1850 the line turns downward, slowly at first, then quickly after 1950. The average for the last 30 years is <span class="hl">April 4</span>, eleven days ahead of the pre-1850 norm. Nothing in the previous thousand years comes close to a drop this fast.</p>
+    </div></div>
+    <div class="step" data-state="early"><div class="card">
+      <p>Another way to see it: pick out the ten earliest blooms in the entire record.</p>
+      <p>Six are scattered across a thousand years, from 961 to 1646. The other <span class="hl">four</span> all fall within the last 37 years: 1990, 2021, 2023 and 2026. Those springs make up less than 5% of the record, yet hold 40% of its earliest blooms. The record holder is 2023, at March 25.</p>
+    </div></div>
+    <div class="step" data-state="scatter"><div class="card">
+      <p>Why? Cherry buds respond to warmth in the weeks before they open. Since 1940 we also have a good estimate of the average March temperature across Japan.</p>
+      <p>Each dot is now one year from 1940 to 2026, placed by its March temperature. Warm Marches mean early blossoms. The relationship is tight (correlation <span class="num">−0.88</span>): every extra <span class="hl">1 °C</span> in March brings full bloom about <span class="hl">3.2 days</span> earlier.</p>
+    </div></div>
+    <div class="step" data-state="shift"><div class="card">
+      <p>Now compare two 30-year periods. From 1940 to 1969, March in Japan averaged <span class="num">3.2 °C</span>. From 1997 to 2026, it averaged <span class="num">5.1 °C</span>, about two degrees warmer.</p>
+      <p>Two degrees at 3.2 days per degree predicts blossoms <span class="hl">6.2 days</span> earlier. The trees actually moved <span class="hl">6.2 days</span> earlier. The warming of March is enough, on its own, to account for the change.</p>
+    </div></div>
+    <div class="step" data-state="end"><div class="card">
+      <p>Back to the full record, with 2026 in red. March 29 is no longer a surprise. It is what spring in Kyoto now looks like.</p>
+      <p>The people who wrote these dates down were not measuring climate. They were noting a party, a poem, a walk under the trees. Twelve hundred years later, their notes tell us what a thermometer could not: the spring they knew has already changed.</p>
+    </div></div>
+  </div>
+</div>
+
+<section class="after">
+  <h2>What the trees cannot tell us</h2>
+  <p>Kyoto is also a city that has grown, and cities are warmer than the countryside around them. Part of the recent shift is this urban heat, not only global warming. The temperature I used is an average over all of Japan, not a thermometer in Kyoto, so it cannot separate the two. Still, the national March temperature alone predicts the change almost exactly, which suggests that the warming is broad, not just a city effect.</p>
+  <p>Old dates also carry uncertainty. A diary might note blossoms a few days past their peak, and converting lunar dates is not perfect. But these errors are random from year to year, which is why I relied on long averages instead of single years.</p>
+
+  <h3>Data and methods</h3>
+  <ul class="methods">
+    <li><strong>Bloom dates:</strong> Day of full flowering of cherry trees in Kyoto, 812–2026 (838 years with data), compiled by Yasuyuki Aono and colleagues from historical documents and Japan Meteorological Agency observations; distributed by Our World in Data (“Date of the peak cherry tree blossom in Kyoto”). Original sources: Aono &amp; Kazui (2008), <em>International Journal of Climatology</em> 28; Aono &amp; Saito (2010), <em>International Journal of Biometeorology</em> 54.</li>
+    <li><strong>Temperature:</strong> Average March surface air temperature for Japan, 1940–2026, from the Copernicus ERA5 reanalysis, distributed by Our World in Data (“Average monthly surface temperature”).</li>
+    <li><strong>Running average:</strong> mean of all available years within ±25 years, shown only where at least 10 years are available.</li>
+    <li><strong>Regression:</strong> ordinary least squares of bloom day on March temperature, 86 years (1940–2026, missing 1945). Slope −3.16 days per °C, r = −0.877.</li>
+    <li><strong>Dates:</strong> day-of-year converted to calendar dates using a non-leap year, so a date may be off by one day in leap years.</li>
+    <li>The chart is drawn with D3. The data files and the script that computes every number in this story are published with it.</li>
+  </ul>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.STORY_DATA, S = D.stats;
+const svg = d3.select('#chart');
+const M = {t:30,r:24,b:44,l:62};
+let W=0,H=0,state='one';
+const g = svg.append('g');
+const gx = g.append('g').attr('class','axis');
+const gy = g.append('g').attr('class','axis');
+const ggrid = g.append('g').attr('class','grid');
+const shade = g.append('rect').attr('fill','var(--cold)').attr('opacity',0);
+const shadeLbl = g.append('text').attr('class','lbl muted').attr('opacity',0).text('Little Ice Age, c. 1550–1850');
+const rug = g.append('g').attr('opacity',0);
+const dots = g.append('g');
+const line = g.append('path').attr('fill','none').attr('stroke','var(--line)').attr('stroke-width',2.5).attr('opacity',0);
+const reg = g.append('line').attr('stroke','var(--line)').attr('stroke-width',2).attr('opacity',0);
+const ann = g.append('g');
+const xLbl = g.append('text').attr('class','lbl muted').attr('text-anchor','end');
+const yLbl = g.append('text').attr('class','lbl muted');
+
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun'];
+const CUM=[0,31,59,90,120,151,181];
+function doyToDate(d){let m=0;while(m<6&&d>CUM[m+1])m++;return MONTHS[m]+' '+(d-CUM[m]);}
+const early = new Set(S.early10.map(e=>e[0]));
+const pairsByYear = new Map(D.pairs.map(p=>[p[0],p]));
+
+const x = d3.scaleLinear(), y = d3.scaleLinear().domain([126,80]);
+const xt = d3.scaleLinear().domain([Math.floor(d3.min(D.pairs,p=>p[1])-0.3),Math.ceil(d3.max(D.pairs,p=>p[1])+0.3)]);
+const col = d3.scaleSequential(d3.interpolateRgb('#7d8fb3','#c8416b')).domain([1940,2026]);
+
+function size(){
+  const r = svg.node().getBoundingClientRect();
+  W = Math.max(280,r.width)-M.l-M.r; H = Math.max(240,r.height)-M.t-M.b;
+  g.attr('transform',`translate(${M.l},${M.t})`);
+  y.range([0,H]); xt.range([0,W]);
+}
+
+function render(s, dur){
+  state=s; dur = dur==null?750:dur;
+  const T = svg.transition().duration(dur);
+  const scatter = (s==='scatter'||s==='shift');
+  const zoom = s==='zoom';
+  x.domain(zoom?[1800,2030]:[800,2030]).range([0,W]);
+  const small = W<500;
+  // axes
+  if(scatter){
+    gx.attr('transform',`translate(0,${H})`).transition(T).call(d3.axisBottom(xt).ticks(small?5:8).tickFormat(d=>d+' °C'));
+    xLbl.attr('x',W).attr('y',H+38).text('Average March temperature in Japan');
+  } else {
+    gx.attr('transform',`translate(0,${H})`).transition(T).call(d3.axisBottom(x).ticks(small?5:9).tickFormat(d3.format('d')));
+    xLbl.attr('x',W).attr('y',H+38).text('Year');
+  }
+  const yt=[80,90,100,105,110,120];
+  gy.transition(T).call(d3.axisLeft(y).tickValues(yt).tickFormat(doyToDate));
+  ggrid.transition(T).call(d3.axisLeft(y).tickValues(yt).tickSize(-W).tickFormat(''));
+  yLbl.attr('x',-M.l+4).attr('y',-12).text('Date of full bloom (later ↑)');
+
+  // dots
+  const data = D.bloom;
+  const sel = dots.selectAll('circle').data(data, d=>d[0]);
+  sel.enter().append('circle').attr('r',0)
+    .attr('cx',d=>x(d[0])).attr('cy',d=>y(d[1]))
+    .merge(sel)
+    .transition(T)
+    .attr('cx',d=>{
+      if(scatter){const p=pairsByYear.get(d[0]);return p?xt(p[1]):xt(0.5)-30;}
+      return x(d[0]);})
+    .attr('cy',d=>y(d[1]))
+    .attr('r',d=>{
+      if(s==='one') return d[0]===2026?9:0;
+      if(scatter) return pairsByYear.has(d[0])?(small?3.5:4.5):0;
+      if(zoom) return d[0]>=1800?(small?3:4):0;
+      if(s==='early') return early.has(d[0])?(small?6:7):(small?2:2.6);
+      if(s==='end') return d[0]===2026?8:(small?2:2.6);
+      return small?2:2.6;})
+    .attr('fill',d=>{
+      if(scatter) return col(d[0]);
+      if(s==='one'||s==='end') return d[0]===2026?'var(--accent)':'var(--dot)';
+      if(s==='early') return early.has(d[0])?'var(--accent)':'var(--dot)';
+      return 'var(--dot)';})
+    .attr('opacity',d=>{
+      if(s==='early') return early.has(d[0])?1:.45;
+      if(s==='mean'||s==='cold') return .55;
+      return .85;});
+
+  // rug
+  if(rug.selectAll('line').empty()){
+    rug.selectAll('line').data(data).enter().append('line');
+  }
+  rug.selectAll('line').attr('stroke','var(--muted)').attr('stroke-width',1)
+    .transition(T).attr('x1',d=>x(d[0])).attr('x2',d=>x(d[0])).attr('y1',H-10).attr('y2',H-1);
+  rug.transition(T).attr('opacity', s==='rug'?.7:0);
+
+  // rolling line
+  const lg = d3.line().defined(d=>d[0]>=x.domain()[0]).x(d=>x(d[0])).y(d=>y(d[1])).curve(d3.curveMonotoneX);
+  const showLine = ['mean','cold','zoom','end'].includes(s);
+  line.transition(T).attr('d',lg(D.roll)).attr('opacity',showLine?1:0);
+
+  // cold band
+  shade.transition(T).attr('x',x(1550)).attr('width',Math.max(0,x(1850)-x(1550))).attr('y',0).attr('height',H).attr('opacity',s==='cold'?1:0);
+  shadeLbl.transition(T).attr('x',x(1560)).attr('y',14).attr('opacity',s==='cold'?1:0);
+  shade.lower(); ggrid.lower();
+
+  // regression
+  const x0=d3.min(D.pairs,p=>p[1]),x1=d3.max(D.pairs,p=>p[1]);
+  reg.transition(T).attr('x1',xt(x0)).attr('y1',y(S.intercept+S.slope*x0)).attr('x2',xt(x1)).attr('y2',y(S.intercept+S.slope*x1)).attr('opacity',scatter?1:0);
+
+  // annotations
+  ann.selectAll('*').interrupt().remove();
+  const A = (fn)=>{const n=fn(ann);n.attr('opacity',0).transition().delay(dur*0.6).duration(400).attr('opacity',1);return n;};
+  if(s==='one'){
+    A(a=>a.append('text').attr('class','big').attr('x',x(2026)-14).attr('y',y(88)-22).attr('text-anchor','end').attr('font-size',small?22:30).text('March 29, 2026'));
+  }
+  if(s==='all'){
+    A(a=>a.append('text').attr('class','lbl muted').attr('x',x(812)).attr('y',y(92)+20).text('812'));
+  }
+  if(s==='mean'){
+    A(a=>a.append('text').attr('class','lbl accent').attr('x',x(1000)).attr('y',y(105)-12).text('about April 15, for a thousand years'));
+  }
+  if(s==='cold'){
+    A(a=>{const gg=a.append('g');gg.append('circle').attr('cx',x(1323)).attr('cy',y(124)).attr('r',7).attr('fill','none').attr('stroke','var(--accent)').attr('stroke-width',2);
+      gg.append('text').attr('class','lbl accent').attr('x',x(1323)+12).attr('y',y(124)+5).text('1323: May 4');return gg;});
+  }
+  if(s==='zoom'){
+    A(a=>{const gg=a.append('g');
+      gg.append('line').attr('x1',x(1800)).attr('x2',x(2030)).attr('y1',y(S.pre1850_mean)).attr('y2',y(S.pre1850_mean)).attr('stroke','var(--muted)').attr('stroke-dasharray','5 4');
+      gg.append('text').attr('class','lbl muted').attr('x',x(1805)).attr('y',y(S.pre1850_mean)-8).text('pre-1850 average: April 15');
+      gg.append('text').attr('class','lbl accent').attr('x',x(2026)).attr('y',y(94)+26).attr('text-anchor','end').text('1997–2026 average: April 4');
+      return gg;});
+  }
+  if(s==='early'){
+    A(a=>{const gg=a.append('g');
+      S.early10.forEach(([yr,d])=>{ if(yr>=1990){
+        gg.append('text').attr('class','lbl accent').attr('x',x(yr)-8).attr('y',y(d)+ (yr===2023?20:yr===2021?-10:yr===1990?18:-14)).attr('text-anchor','end').attr('font-size',12).text(yr);
+      }});
+      gg.append('text').attr('class','lbl muted').attr('x',x(820)).attr('y',y(84)).text('Ten earliest blooms in 1,200 years');
+      return gg;});
+  }
+  if(s==='scatter'){
+    A(a=>{const gg=a.append('g');
+      gg.append('text').attr('class','lbl accent').attr('x',xt(5.0)).attr('y',y(S.intercept+S.slope*5.0)-14).text('−3.2 days per +1 °C');
+      const lgd=gg.append('g').attr('transform',`translate(${W-150},4)`);
+      [1940,1983,2026].forEach((yr,i)=>{lgd.append('circle').attr('cx',i*55).attr('cy',0).attr('r',5).attr('fill',col(yr));
+        lgd.append('text').attr('class','legend').attr('x',i*55+8).attr('y',4).text(yr);});
+      return gg;});
+  }
+  if(s==='shift'){
+    A(a=>{const gg=a.append('g');
+      const p1=[xt(S.t_old),y(S.b_old)], p2=[xt(S.t_new),y(S.b_new)];
+      gg.append('defs').append('marker').attr('id','ah').attr('viewBox','0 0 10 10').attr('refX',8).attr('refY',5).attr('markerWidth',7).attr('markerHeight',7).attr('orient','auto')
+        .append('path').attr('d','M0,0L10,5L0,10z').attr('fill','var(--accent)');
+      gg.append('line').attr('x1',p1[0]).attr('y1',p1[1]).attr('x2',p2[0]).attr('y2',p2[1]).attr('stroke','var(--accent)').attr('stroke-width',3).attr('marker-end','url(#ah)');
+      [[p1,'1940–69: 3.2 °C, Apr 10',-1],[p2,'1997–2026: 5.1 °C, Apr 4',1]].forEach(([p,t,dir])=>{
+        gg.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',9).attr('fill','var(--bg)').attr('stroke','var(--accent)').attr('stroke-width',3);
+        gg.append('text').attr('class','lbl accent').attr('x',p[0]+(dir<0?-14:14)).attr('y',p[1]+(dir<0?-16:28)).attr('text-anchor',dir<0?'end':'start').text(t);
+      });
+      return gg;});
+  }
+  if(s==='end'){
+    A(a=>a.append('text').attr('class','lbl accent').attr('x',x(2026)-12).attr('y',y(88)+24).attr('text-anchor','end').text('2026'));
+  }
+  // dim dots in shift
+  if(s==='shift') dots.selectAll('circle').transition(T).attr('opacity',.35);
+}
+
+size(); render('one',0);
+const steps = document.querySelectorAll('.step');
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    steps.forEach(s=>s.classList.remove('is-active'));
+    e.target.classList.add('is-active');
+    const st=e.target.dataset.state; if(st!==state) render(st);
+  }});
+},{rootMargin: matchMedia('(max-width:860px)').matches ? '-62% 0px -37% 0px' : '-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();render(state,0);},150);});
+})();
+</script>
+</body>
+</html>

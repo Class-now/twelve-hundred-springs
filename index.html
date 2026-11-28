@@ -37,7 +37,8 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:.3em 0 .35em;font-weig
 .prose{max-width:680px;margin:0 auto;padding:0 16px}
 .prose p{margin:0 0 1.1em}
 .scrolly{position:relative;display:flex;gap:40px;max-width:1240px;margin:0 auto;padding:0 16px}
-.steps{flex:0 0 36%;position:relative;z-index:2}
+.steps{flex:0 0 36%;position:relative;z-index:2;pointer-events:none}
+.step .card{pointer-events:auto}
 .figure{flex:1 1 auto;position:sticky;top:0;height:100vh;display:flex;align-items:center}
 .figure svg{width:100%;height:82vh;overflow:visible}
 .step{min-height:92vh;display:flex;align-items:center}
@@ -377,15 +378,35 @@ function tipText(d){
   if(d[0]===812) t += '<br>Emperor Saga’s banquet, Nihon Kōki';
   return t;
 }
-dots.on('pointerover pointermove', (ev)=>{
-  const c = ev.target.closest('circle'); if(!c) return;
-  const d = d3.select(c).datum(); if(+c.getAttribute('r')===0) return;
-  const pad=12, vw=window.innerWidth;
-  tip.html(tipText(d)).style('opacity',1);
-  const tw = tip.node().offsetWidth;
-  tip.style('left', Math.min(vw-tw-8, ev.clientX+pad)+'px').style('top',(ev.clientY+pad)+'px');
-}).on('pointerout', ()=>tip.style('opacity',0));
-window.addEventListener('scroll', ()=>tip.style('opacity',0), {passive:true});
+// The dots are 2–4 px across, too small to hit with a finger, so the chart finds the
+// nearest visible dot to the pointer (or the tap) and shows that one.
+const ring = g.append('circle').attr('r',7).attr('fill','none').attr('stroke','var(--ink)').attr('stroke-width',1.5).attr('opacity',0).style('pointer-events','none');
+function hideTip(){ tip.style('opacity',0); ring.attr('opacity',0); }
+function nearestDot(ev, reach){
+  const [px,py] = d3.pointer(ev, g.node());
+  let best=null, bd=reach*reach;
+  dots.selectAll('circle').each(function(d){
+    if(+this.getAttribute('r')<=0) return;
+    const dx=+this.getAttribute('cx')-px, dy=+this.getAttribute('cy')-py, dd=dx*dx+dy*dy;
+    if(dd<bd){bd=dd;best={el:this,d};}
+  });
+  return best;
+}
+function showTip(ev){
+  const hit = nearestDot(ev, ev.pointerType==='mouse'?16:30);
+  if(!hit){ hideTip(); return; }
+  ring.attr('cx',hit.el.getAttribute('cx')).attr('cy',hit.el.getAttribute('cy')).attr('opacity',1).raise();
+  tip.html(tipText(hit.d)).style('opacity',1);
+  const pad=12, vw=window.innerWidth, vh=window.innerHeight;
+  const tw=tip.node().offsetWidth, th=tip.node().offsetHeight;
+  const left=Math.max(8, Math.min(vw-tw-8, ev.clientX+pad));
+  const top=ev.clientY+pad+th > vh-8 ? Math.max(8, ev.clientY-pad-th) : ev.clientY+pad;
+  tip.style('left',left+'px').style('top',top+'px');
+}
+svg.on('pointermove', ev=>{ if(ev.pointerType==='mouse') showTip(ev); })
+   .on('pointerdown', ev=>{ if(ev.pointerType!=='mouse') showTip(ev); })
+   .on('pointerleave', ev=>{ if(ev.pointerType==='mouse') hideTip(); });
+window.addEventListener('scroll', hideTip, {passive:true});
 
 size(); render('one',0);
 const steps = document.querySelectorAll('.step');
